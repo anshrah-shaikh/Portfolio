@@ -1,0 +1,700 @@
+
+/* =========================================
+   PERSONAL ARCHIVE — INTERESTS PAGE
+========================================= */
+
+.interests-hero {
+    padding-bottom: 95px;
+}
+
+.interests-hero .wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.interests-hero .eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.interests-hero p {
+    max-width: 620px;
+}
+
+.interests-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 42px;
+    color: #777b8b;
+    font: 10px 'DM Mono';
+    letter-spacing: .12em;
+}
+
+.interests-hero-note span:first-child {
+    color: var(--violet);
+}
+
+
+/* =========================================
+   SHOWCASE SECTION
+========================================= */
+
+.interest-showcase {
+    padding: 90px 0 100px;
+    overflow: hidden;
+}
+
+.interest-showcase .section-head {
+    margin-bottom: 38px;
+}
+
+.carousel-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.carousel-label,
+.carousel-hint {
+    font: 10px 'DM Mono';
+    letter-spacing: .13em;
+    color: #858899;
+}
+
+.carousel-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 12px #a89aff88;
+}
+
+
+/* =========================================
+   CAROUSEL STAGE
+========================================= */
+
+.interest-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 475px;
+    perspective: 1200px;
+    isolation: isolate;
+}
+
+.carousel-stage {
+    position: relative;
+    width: min(100%, 790px);
+    height: 420px;
+    transform-style: preserve-3d;
+}
+
+
+/* =========================================
+   INTEREST CARDS
+========================================= */
+
+.interest-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: min(390px, 72vw);
+    height: 350px;
+
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(168, 154, 255, .13),
+            transparent 42%
+        ),
+        linear-gradient(145deg, #1b1d29, #11131b 75%);
+
+    border: 1px solid #343747;
+    border-radius: 9px;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .35),
+        inset 0 1px rgba(255, 255, 255, .035);
+
+    transform:
+        translate(-50%, -50%)
+        translateX(0)
+        scale(.75);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        transform .65s cubic-bezier(.2, .75, .25, 1),
+        opacity .45s ease,
+        filter .65s ease,
+        visibility .65s;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* Decorative circles */
+
+.interest-card::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -100px;
+    bottom: -110px;
+
+    border: 1px solid rgba(168, 154, 255, .16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 24px rgba(168, 154, 255, .025),
+        0 0 0 50px rgba(141, 184, 244, .025);
+
+    pointer-events: none;
+}
+
+.interest-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: 45px;
+    top: 80px;
+
+    border: 1px solid rgba(255, 255, 255, .055);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CARD POSITIONS
+========================================= */
+
+/* Main card */
+
+.interest-card.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(0)
+        scale(1);
+
+    filter: none;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+
+/* Previous card */
+
+.interest-card.previous {
+    opacity: .65;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(-260px)
+        scale(.78)
+        rotateY(13deg);
+
+    filter: brightness(.65);
+    z-index: 3;
+}
+
+
+/* Next card */
+
+.interest-card.next-card {
+    opacity: .65;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        translateX(260px)
+        scale(.78)
+        rotateY(-13deg);
+
+    filter: brightness(.65);
+    z-index: 3;
+}
+
+
+/* Further cards */
+
+.interest-card.far {
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.interest-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.interest-card-number {
+    font: 11px 'DM Mono';
+    letter-spacing: .12em;
+    color: var(--violet);
+}
+
+.interest-card-category {
+    font: 9px 'DM Mono';
+    letter-spacing: .12em;
+    color: #a0a3b2;
+
+    padding: 7px 10px;
+    border: 1px solid #393b4a;
+    border-radius: 3px;
+}
+
+.interest-card-content {
+    position: relative;
+    z-index: 2;
+}
+
+.interest-card-symbol {
+    font-family: 'Playfair Display';
+    font-size: 48px;
+    line-height: 1;
+    color: rgba(168, 154, 255, .65);
+    margin-bottom: 19px;
+}
+
+.interest-card h3 {
+    font-family: 'Playfair Display';
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    margin: 0 0 13px;
+    color: #f1f0f4;
+}
+
+.interest-card p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #a8aab6;
+    max-width: 310px;
+    margin: 0;
+}
+
+.interest-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    border-top: 1px solid rgba(255, 255, 255, .09);
+    padding-top: 17px;
+
+    color: #777b8a;
+    font: 9px 'DM Mono';
+    letter-spacing: .1em;
+}
+
+.interest-card-bottom span:last-child {
+    color: #b9b0e9;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   CARD ACCENT VARIATIONS
+========================================= */
+
+.interest-card[data-theme="blue"] {
+    background:
+        radial-gradient(circle at 90% 10%, #8db8f425, transparent 45%),
+        linear-gradient(145deg, #19202d, #11131b 75%);
+}
+
+.interest-card[data-theme="gold"] {
+    background:
+        radial-gradient(circle at 90% 10%, #d9bd8225, transparent 45%),
+        linear-gradient(145deg, #25221f, #11131b 75%);
+}
+
+.interest-card[data-theme="rose"] {
+    background:
+        radial-gradient(circle at 90% 10%, #d58ca525, transparent 45%),
+        linear-gradient(145deg, #251b27, #11131b 75%);
+}
+
+.interest-card[data-theme="teal"] {
+    background:
+        radial-gradient(circle at 90% 10%, #7cc5c025, transparent 45%),
+        linear-gradient(145deg, #172625, #11131b 75%);
+}
+
+
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    background: #171923;
+    border: 1px solid #393c4d;
+    border-radius: 50%;
+
+    color: #e7e4f5;
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+    transition: .3s;
+}
+
+.carousel-arrow.prev {
+    left: 0;
+}
+
+.carousel-arrow.next {
+    right: 0;
+}
+
+.carousel-arrow:hover {
+    background: #27233c;
+    border-color: var(--violet);
+    color: white;
+    box-shadow: 0 0 25px #a89aff20;
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(.92);
+}
+
+
+/* =========================================
+   BOTTOM CONTROLS
+========================================= */
+
+.carousel-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    border-top: 1px solid var(--line);
+    padding-top: 23px;
+}
+
+.carousel-progress {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.current-number,
+.total-number {
+    font: 11px 'DM Mono';
+    color: var(--violet);
+}
+
+.total-number {
+    color: #777b8a;
+}
+
+.progress-track {
+    flex: 1;
+    height: 2px;
+    background: #303341;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 8.333%;
+    height: 100%;
+    background: var(--violet);
+    transition: width .4s ease;
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.carousel-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+
+    background: #454756;
+    border: 0;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.carousel-dot.active {
+    width: 21px;
+    border-radius: 10px;
+    background: var(--violet);
+}
+
+.carousel-counter {
+    color: #777b8a;
+    font: 9px 'DM Mono';
+    letter-spacing: .1em;
+    text-align: right;
+}
+
+
+/* =========================================
+   CAPTION
+========================================= */
+
+.carousel-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 30px;
+
+    font: 9px 'DM Mono';
+    letter-spacing: .1em;
+    color: #676b79;
+}
+
+
+/* =========================================
+   ENDING SECTION
+========================================= */
+
+.interest-ending {
+    border-top: 1px solid var(--line);
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(120, 104, 190, .09),
+            transparent 65%
+        );
+}
+
+.interest-ending-inner {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+.interest-ending-inner h2 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    margin: 20px 0;
+}
+
+.interest-ending-inner p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.interest-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-top: 32px;
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid var(--violet);
+
+    color: #d5d0f4;
+    font: 10px 'DM Mono';
+    letter-spacing: .1em;
+
+    transition: .3s;
+}
+
+.interest-link span {
+    font-size: 17px;
+}
+
+.interest-link:hover {
+    color: white;
+    gap: 25px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .interest-card.previous {
+        transform:
+            translate(-50%, -50%)
+            translateX(-205px)
+            scale(.76)
+            rotateY(10deg);
+    }
+
+    .interest-card.next-card {
+        transform:
+            translate(-50%, -50%)
+            translateX(205px)
+            scale(.76)
+            rotateY(-10deg);
+    }
+
+    .carousel-arrow.prev {
+        left: 5px;
+    }
+
+    .carousel-arrow.next {
+        right: 5px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .interests-hero-note {
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .carousel-hint {
+        display: none;
+    }
+
+    .interest-carousel {
+        min-height: 420px;
+    }
+
+    .carousel-stage {
+        height: 370px;
+        width: 100%;
+    }
+
+    .interest-card {
+        width: min(310px, 76vw);
+        height: 325px;
+        padding: 25px;
+    }
+
+    .interest-card.previous {
+        transform:
+            translate(-50%, -50%)
+            translateX(-125px)
+            scale(.76)
+            rotateY(10deg);
+        opacity: .4;
+    }
+
+    .interest-card.next-card {
+        transform:
+            translate(-50%, -50%)
+            translateX(125px)
+            scale(.76)
+            rotateY(-10deg);
+        opacity: .4;
+    }
+
+    .carousel-arrow {
+        width: 37px;
+        height: 37px;
+        font-size: 18px;
+    }
+
+    .carousel-arrow.prev {
+        left: 0;
+    }
+
+    .carousel-arrow.next {
+        right: 0;
+    }
+
+    .carousel-bottom {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .carousel-progress {
+        width: 100%;
+    }
+
+    .carousel-counter {
+        display: none;
+    }
+
+    .carousel-caption {
+        flex-direction: column;
+        text-align: center;
+        line-height: 1.7;
+    }
+
+    .interest-ending-inner h2 {
+        font-size: 38px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interest-card,
+    .carousel-arrow,
+    .carousel-dot,
+    .progress-fill {
+        transition: none !important;
+    }
+
+}

@@ -1,0 +1,521 @@
+
+/* =========================
+   Writing Page Base
+========================= */
+
+.writing-body {
+    background: #101114;
+    overflow-x: hidden;
+}
+
+/* =========================
+   Writing Hero
+========================= */
+
+.writing-hero {
+    padding: 160px 0 55px;
+    text-align: center;
+}
+
+.writing-hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    margin: 15px auto;
+}
+
+.writing-hero p {
+    color: #a6a7ae;
+    max-width: 580px;
+    margin: auto;
+}
+
+.archive-label {
+    font: 10px 'DM Mono';
+    letter-spacing: .2em;
+    color: #8c8e9a;
+}
+
+/* =========================
+   Book Shelf
+========================= */
+
+.shelf-wrap {
+    position: relative;
+    padding: 30px 0 80px;
+}
+
+.shelf-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #625b7d #171820;
+    outline: none;
+}
+
+.shelf-viewport:focus-visible {
+    box-shadow: inset 0 0 0 1px #a89aff;
+}
+
+.shelf-track {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    width: max-content;
+    padding: 50px max(7vw, 70px) 65px;
+    animation: none;
+}
+
+/* =========================
+   Shelf Navigation Arrows
+========================= */
+
+.shelf-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 43%;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #565263;
+    border-radius: 50%;
+    background: #101116eF;
+    color: #f2efff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.shelf-arrow:hover {
+    background: #a89aff;
+    color: #101116;
+    transform: scale(1.08);
+}
+
+.shelf-prev {
+    left: 16px;
+}
+
+.shelf-next {
+    right: 16px;
+}
+
+/* =========================
+   Shelf Animation
+========================= */
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-35%);
+    }
+}
+
+/* =========================
+   Individual Books
+========================= */
+
+.book-item {
+    width: 205px;
+    height: 290px;
+    flex: 0 0 auto;
+    position: relative;
+    cursor: pointer;
+    transform: translateY(var(--lift, 0));
+    transition:
+        transform .45s cubic-bezier(.2, .8, .2, 1),
+        filter .4s;
+}
+
+.book-item:nth-child(4n+1) {
+    --lift: 28px;
+}
+
+.book-item:nth-child(4n+2) {
+    --lift: -22px;
+}
+
+.book-item:nth-child(4n+3) {
+    --lift: 12px;
+}
+
+.book-item:nth-child(4n) {
+    --lift: -34px;
+}
+
+/* =========================
+   Book Covers
+========================= */
+
+.book-cover {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 17px;
+    border: 1px solid #ffffff28;
+    box-shadow: 14px 20px 35px #0008;
+    isolation: isolate;
+    transition: box-shadow .4s, transform .4s;
+}
+
+.book-cover:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 75% 20%, #ffffff30, transparent 38%),
+        linear-gradient(110deg, #0003, transparent 35%, #fff1);
+    z-index: -1;
+}
+
+.book-cover:after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #0003;
+    box-shadow: 3px 0 9px #0003;
+}
+
+.book-cover .cover-no {
+    font: 9px 'DM Mono';
+    letter-spacing: .12em;
+}
+
+.book-cover strong {
+    font: 600 28px/1.04 'Playfair Display';
+    max-width: 170px;
+}
+
+.book-cover small {
+    font: 9px 'DM Mono';
+    letter-spacing: .12em;
+}
+
+/* =========================
+   Book Hover Effects
+========================= */
+
+.book-item:hover {
+    transform: translateY(calc(var(--lift, 0px) - 18px)) rotate(-1.5deg);
+    z-index: 4;
+}
+
+.book-item:hover .book-cover {
+    box-shadow: 20px 28px 45px #000b, 0 0 0 1px #ffffff55;
+}
+
+/* =========================
+   Book Title Tooltip
+========================= */
+
+.book-title-tip {
+    position: absolute;
+    left: 50%;
+    bottom: -42px;
+    transform: translate(-50%, 8px);
+    white-space: nowrap;
+    background: #f0eee8;
+    color: #15151a;
+    padding: 8px 12px;
+    font-size: 11px;
+    opacity: 0;
+    transition: .25s;
+    pointer-events: none;
+}
+
+.book-item:hover .book-title-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.book-item:focus-visible {
+    outline: 2px solid #c3b8ff;
+    outline-offset: 8px;
+}
+
+.book-hint {
+    text-align: center;
+    color: #81838d;
+    font: 10px 'DM Mono';
+    letter-spacing: .12em;
+    margin-top: 20px;
+}
+
+/* =========================
+   Lower Writing Section
+========================= */
+
+.writing-lower {
+    max-width: 900px;
+    margin: 50px auto 100px;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.writing-lower h2 {
+    font: 38px 'Playfair Display';
+}
+
+.writing-lower p {
+    color: #999ba5;
+}
+
+.literary-link {
+    display: inline-block;
+    border-bottom: 1px solid #a89aff;
+    padding: 10px 0;
+    color: #d4ccff;
+    font-size: 13px;
+}
+
+/* =========================
+   Book Modal
+========================= */
+
+.book-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050609f2;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.book-modal.open {
+    display: flex;
+}
+
+.modal-close {
+    position: absolute;
+    top: 24px;
+    right: 30px;
+    color: #fff;
+    background: none;
+    border: 0;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* =========================
+   Open Book Layout
+========================= */
+
+.open-book {
+    width: min(920px, 96vw);
+    min-height: 500px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    perspective: 1800px;
+    filter: drop-shadow(0 25px 45px #0009);
+    animation: bookEnter .75s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* =========================
+   Book Opening Animation
+========================= */
+
+@keyframes bookEnter {
+    from {
+        opacity: 0;
+        transform: rotateY(-18deg) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================
+   Book Pages
+========================= */
+
+.book-page {
+    position: relative;
+    padding: 55px 48px;
+    background: #eee9dc;
+    color: #25252a;
+    min-height: 500px;
+    box-shadow: inset -12px 0 22px #0000000b;
+}
+
+.book-page.left {
+    border-radius: 5px 0 0 5px;
+    transform-origin: right center;
+}
+
+.book-page.right {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 12px 0 22px #0000000b;
+}
+
+.book-page.left:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #c9c2b4;
+}
+
+/* =========================
+   Page Typography
+========================= */
+
+.page-kicker {
+    font: 9px 'DM Mono';
+    letter-spacing: .15em;
+    color: #79736a;
+}
+
+.book-page h2 {
+    font: clamp(25px, 4vw, 40px)/1.1 'Playfair Display';
+    margin: 25px 0 12px;
+    color: #25252a;
+}
+
+.book-page p {
+    font: 14px/1.8 Georgia, serif;
+    color: #494640;
+}
+
+/* Preserve line breaks and blank lines in book summaries */
+
+.book-page .summary {
+    white-space: pre-line;
+}
+
+.book-page .page-no {
+    position: absolute;
+    bottom: 24px;
+    font: 10px 'DM Mono';
+    color: #8c877e;
+}
+
+.book-page.left .page-no {
+    left: 48px;
+}
+
+.book-page.right .page-no {
+    right: 48px;
+}
+
+.book-page .chapter-mark {
+    font: 48px 'Playfair Display';
+    color: #c6bca9;
+}
+
+.book-page .book-meta {
+    font: 10px 'DM Mono';
+    line-height: 1.8;
+    color: #817b70;
+    margin-top: 30px;
+}
+
+/* =========================
+   Modal Actions
+========================= */
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-actions button {
+    background: transparent;
+    border: 1px solid #777;
+    color: #ddd;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* =========================
+   Responsive Styles
+========================= */
+
+@media (max-width: 700px) {
+    .shelf-track {
+        gap: 22px;
+    }
+
+    .shelf-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .shelf-prev {
+        left: 5px;
+    }
+
+    .shelf-next {
+        right: 5px;
+    }
+
+    .book-item {
+        width: 155px;
+        height: 225px;
+    }
+
+    .book-cover strong {
+        font-size: 22px;
+    }
+
+    .open-book {
+        grid-template-columns: 1fr;
+        max-height: 80vh;
+        overflow: auto;
+    }
+
+    .book-page {
+        min-height: 340px;
+        padding: 35px 28px;
+    }
+
+    .book-page.left {
+        display: none;
+    }
+
+    .book-page.right {
+        border-radius: 5px;
+    }
+
+    .book-page.right .page-no {
+        right: 28px;
+    }
+
+    .writing-hero {
+        padding-top: 140px;
+    }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .shelf-track {
+        animation: none;
+    }
+
+    .book-item,
+    .book-cover {
+        transition: none;
+    }
+}
