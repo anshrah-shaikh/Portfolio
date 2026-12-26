@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="An interactive archive of creative writing projects.">
+
+    <title>Writing Universe · Personal Archive</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/writing.css">
+</head>
+
+<body class="writing-body">
+
+
+    <!-- Header and Navigation -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">A.</span>
+            <span>
+                PERSONAL ARCHIVE
+                <small>TECHNOLOGY · WORDS · IDEAS</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav">
+            <a class="" href="index.html">Home</a>
+            <a class="" href="about.html">About</a>
+            <a class="" href="projects.html">Projects</a>
+            <a class="" href="skills.html">Skills</a>
+            <a class="active" href="writing.html">Writing</a>
+            <a class="" href="education.html">Education</a>
+            <a class="" href="achievements.html">Achievements</a>
+            <a class="" href="interests.html">Interests</a>
+            <a class="" href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+
+        <!-- Writing Hero -->
+        <section class="writing-hero">
+
+            <div class="archive-label">
+                THE LITERARY ARCHIVE / 011 ENTRIES
+            </div>
+
+            <h1>
+                Worlds between <em>words.</em>
+            </h1>
+
+            <p>
+                Stories, fragments and imagined places.
+                A shelf of works in progress, each with a world of its own.
+            </p>
+
+        </section>
+
+
+        <!-- Interactive Bookshelf -->
+        <div class="shelf-wrap">
+
+            <button
+                class="shelf-arrow shelf-prev"
+                type="button"
+                aria-label="Scroll books left"
+            >
+                ←
+            </button>
+
+
+            <div
+                class="shelf-viewport"
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable collection of book covers"
+            >
+
+                <div class="shelf-track"></div>
+
+            </div>
+
+
+            <button
+                class="shelf-arrow shelf-next"
+                type="button"
+                aria-label="Scroll books right"
+            >
+                →
+            </button>
+
+
+            <div class="book-hint">
+                HOVER TO DISCOVER · SELECT A BOOK TO OPEN ·
+                TRACKPAD, SHIFT + SCROLL OR ARROWS TO EXPLORE
+            </div>
+
+        </div>
+
+
+        <!-- About the Writer -->
+        <section class="writing-lower">
+
+            <h2>
+                A storyteller, <em>in every medium.</em>
+            </h2>
+
+            <p>
+                I'm a Writer & a storyteller at heart. Writing is one of the ways
+                I make sense of the world: I love building fictional places,
+                shaping characters, exploring emotion and turning scattered
+                ideas into stories. My creative process rarely stays on the
+                page. I also enjoy drawing, traditional and digital art,
+                illustration, character design, visual design, logo creation
+                and monogramming — giving imagined people and places a visual
+                identity of their own.
+            </p>
+
+            <p>
+                I'm equally fascinated by the ways stories can be performed
+                and experienced. Narration, voice-overs and voice acting let
+                me explore character and atmosphere through sound, while
+                animation is an exciting area I hope to learn more about.
+                I'm especially curious about immersive storytelling and
+                the possibilities of AR, VR, MR and XR.
+            </p>
+
+            <p>
+                I hope to share my writing some day, under the pen name
+                <strong class="pen-name">Ketsueki</strong> — a name that
+                belongs to this little universe of stories, sketches,
+                characters and imagined realities.
+            </p>
+
+
+            <!-- Writing Divider -->
+            <div class="writing-divider"></div>
+
+
+            <!-- External Literary Portfolio -->
+            <div class="archive-label">
+                BEYOND THIS SHELF
+            </div>
+
+            <h2>
+                Every story opens a door.
+            </h2>
+
+            <p>
+                These are only the covers. Step inside each book to read
+                its summary, then visit the extended literary portfolio
+                for deeper notes, excerpts and creative explorations.
+            </p>
+
+            <a
+                class="literary-link"
+                href="writing.html"
+                target="_blank"
+                rel="noreferrer"
+            >
+                Explore my complete literary portfolio ↗
+            </a>
+
+            <p style="font:10px 'DM Mono';color:#666;margin-top:12px">
+                The Literary Website is currently under maintainence 
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Book Summary Modal -->
+    <div
+        class="book-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Open book summary"
+    >
+
+        <button class="modal-close" aria-label="Close book">
+            ×
+        </button>
+
+
+        <!-- Open Book -->
+        <div class="open-book">
+
+
+            <!-- Left Book Page -->
+            <div class="book-page left">
+
+                <div class="page-kicker">
+                    FROM THE ARCHIVE
+                </div>
+
+                <div class="chapter-mark">
+                    01
+                </div>
+
+                <h2>Book title</h2>
+
+                <div class="book-meta">
+                    GENRE<br>
+                    MANUSCRIPT
+                </div>
+
+                <span class="page-no">01</span>
+
+            </div>
+
+
+            <!-- Right Book Page -->
+            <div class="book-page right">
+
+                <div class="page-kicker">
+                    SYNOPSIS
+                </div>
+
+                <h2>A note on the story</h2>
+
+                <p class="summary">
+                </p>
+
+                <span class="page-no">02</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+        <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="wrap footer-inner">
+
+            <span>A LIVING COLLECTION · EST. 2026</span>
+
+            <span>MADE OF STORIES, SYSTEMS & SIDE QUESTS</span>
+
+        </div>
+
+    </footer>
+
+    <!-- Writing Page JavaScript -->
+    <script src="js/writing.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
